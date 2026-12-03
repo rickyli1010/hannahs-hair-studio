@@ -14,6 +14,8 @@ counterpart on the other site.
 Needs Node 24, the version in `.nvmrc` (22.23.4 or later also works).
 
 ```bash
+git clone https://github.com/rickyli1010/hannahs-hair-studio.git
+cd hannahs-hair-studio
 nvm use
 npm ci
 npm run dev
