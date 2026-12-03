@@ -9,6 +9,9 @@ build, and the old site (`/before/` and `/before/services/`) shows the dated sit
 salon is meant to have outgrown, with a banner saying so. Each page links to its
 counterpart on the other site.
 
+Live at https://hannahs-hair-studio.rickyli0321.workers.dev/ (the old site is at
+https://hannahs-hair-studio.rickyli0321.workers.dev/before/)
+
 ## Setup
 
 Needs Node 24, the version in `.nvmrc` (22.23.4 or later also works).
