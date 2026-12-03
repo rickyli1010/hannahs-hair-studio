@@ -1,0 +1,82 @@
+---
+import OldSite from '../../layouts/OldSite.astro';
+import business from '../../data/business.json';
+
+const plain = business.name.replace('’', "'");
+
+// The full-size photos, shown in a fixed 960 by 380 box the way the old slider did.
+const slides = [
+  { src: '/before/images/salon-front.jpg', shift: -150 },
+  { src: '/before/images/salon-stations.jpg', shift: -200 },
+  { src: '/before/images/salon-back.jpg', shift: -520 }
+];
+---
+
+<OldSite title={`${plain} | Hair Salon | Richmond, VA | Haircuts, Color, Highlights, Styling`} page="home">
+  <div id="slider">
+    {slides.map((slide) => (
+      <div class="slide"><img src={slide.src} alt="" style={`margin-top:${slide.shift}px`} /></div>
+    ))}
+    <div class="caption">Welcome to {plain}!</div>
+    <span class="arrow prev">&lsaquo;</span>
+    <span class="arrow next">&rsaquo;</span>
+  </div>
+
+  <div id="content">
+    <h1>Welcome to our website!</h1>
+    <p>
+      Thank you for visiting {plain}! We are a full service hair salon located in the heart of
+      the Fan District in beautiful Richmond, Virginia. Our talented team of stylists is dedicated
+      to making every client look and feel their very best. Whether you are looking for a fresh new
+      cut, a bold new color, or a beautiful style for your special day, we have you covered!
+    </p>
+    <p>
+      At {plain} we believe that every client deserves a relaxing and enjoyable experience.
+      We use only the finest professional products and stay up to date on the latest trends and
+      techniques. Come in and see why our clients keep coming back!
+    </p>
+
+    <h2>Our Services</h2>
+    <div class="columns">
+      <div class="col">
+        <img src="/before/images/service-haircuts.jpg" alt="" />
+        <h3>Haircuts</h3>
+        <p>Cuts for women, men and children. Call for details.</p>
+      </div>
+      <div class="col">
+        <img src="/before/images/service-color.jpg" alt="" />
+        <h3>Color &amp; Highlights</h3>
+        <p>From subtle highlights to bold new color. Call for pricing.</p>
+      </div>
+      <div class="col last">
+        <img src="/before/images/service-updos.jpg" alt="" />
+        <h3>Styling &amp; Updos</h3>
+        <p>Blowouts, updos and bridal hair for your special day.</p>
+      </div>
+      <div class="clear"></div>
+    </div>
+    <p style="text-align:center"><a href="/before/services/" class="button">View All Services &raquo;</a></p>
+
+    <div class="callout">
+      To schedule an appointment please call us at <strong>{business.phone}</strong> during business hours.
+      We look forward to seeing you!
+    </div>
+  </div>
+
+  <script is:inline>
+    // Simple fading slideshow.
+    $(document).ready(function () {
+      var slides = $('#slider .slide');
+      var current = 0;
+      slides.hide().eq(0).show();
+      function show(n) {
+        slides.eq(current).fadeOut(800);
+        current = (n + slides.length) % slides.length;
+        slides.eq(current).fadeIn(800);
+      }
+      var timer = setInterval(function () { show(current + 1); }, 4000);
+      $('#slider .next').click(function () { clearInterval(timer); show(current + 1); });
+      $('#slider .prev').click(function () { clearInterval(timer); show(current - 1); });
+    });
+  </script>
+</OldSite>

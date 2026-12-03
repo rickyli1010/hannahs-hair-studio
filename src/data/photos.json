@@ -1,0 +1,83 @@
+[
+  {
+    "files": ["src/assets/photos/interior-*.webp"],
+    "subject": "Salon interior, cropped",
+    "title": "Hair salon - Arlington, MA",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Hair_salon_-_Arlington,_MA.jpg"
+  },
+  {
+    "files": ["src/assets/photos/look-cut-*.webp"],
+    "subject": "Finished cut: a sleek copper bob, cropped to hide the photo's rotated corners",
+    "title": "Asymmetrical bob",
+    "author": "Hair Spies",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Asymmetrical_bob_(51210139996).jpg"
+  },
+  {
+    "files": ["src/assets/photos/look-color-*.webp"],
+    "subject": "Finished color: blended blonde highlights",
+    "title": "Blonder 6",
+    "author": "Maria Morri",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Blonder_6.jpg"
+  },
+  {
+    "files": ["src/assets/photos/look-updo-*.webp", "public/before/images/service-updos.jpg"],
+    "subject": "Finished style: a wedding updo from behind (both sites)",
+    "title": "Wedding updo - 2014-08-30 - Jessica Branstetter",
+    "author": "Jessica Branstetter",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wedding_updo_-_2014-08-30_-_Jessica_Branstetter.jpg"
+  },
+  {
+    "files": ["src/assets/photos/care-*.webp"],
+    "subject": "Brush, towel and shampoo",
+    "title": "Best Ways to Wash Your Hair",
+    "author": "geehairimages",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Best_Ways_to_Wash_Your_Hair_-_50888163892.jpg"
+  },
+  {
+    "files": ["src/assets/photos/basins-*.webp"],
+    "subject": "Wash basins",
+    "title": "Inside the Hair Salon",
+    "author": "johnrosman",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_the_Hair_Salon_(5577833869).jpg"
+  },
+  {
+    "files": ["public/before/images/salon-front.jpg", "public/before/images/salon-stations.jpg", "public/before/images/salon-back.jpg"],
+    "subject": "Salon interior, for the old site's slideshow",
+    "title": "Salon de Coiffure Le Temps d’une Coupe, Estrablin (06, 07, 08)",
+    "author": "Jlgay38",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Salon_de_Coiffure_Le_Temps_d%E2%80%99une_Coupe_Estrablin_06.jpg"
+  },
+  {
+    "files": ["public/before/images/service-haircuts.jpg"],
+    "subject": "Finished cut: an inverted bob from behind, for the old site's Haircuts column",
+    "title": "Inverted bob haircut (rear)",
+    "author": "Thirteen Of Clubs",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Inverted_bob_haircut_(rear).jpeg"
+  },
+  {
+    "files": ["public/before/images/service-color.jpg"],
+    "subject": "Finished color: ombré waves from behind, for the old site's Color column",
+    "title": "Ombre Hair (Unsplash)",
+    "author": "Priscilla Du Preez",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ombre_Hair_(Unsplash).jpg"
+  }
+]

@@ -1,0 +1,56 @@
+---
+import '../styles/tokens.css';
+import '../styles/style.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import business from '../data/business.json';
+import site from '../data/site.json';
+import { checkBusiness } from '../lib/business.js';
+
+checkBusiness(business);
+
+// current: 'home' or 'services'. before: the old site's matching page, for the notice bar.
+const { title, description, current, before = '/before/' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {/* An invented business should not turn up in search results. */}
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f3ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <style is:global>
+      /* Also in style.css; repeated here so the layout states it on its own. */
+      html, body { overflow-x: clip; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <p class="notice">
+      <span>Sample site, not a real business. <a href={site.portfolio}>Built by Ricky Li</a></span>
+      <a href={before}>See the old site</a>
+    </p>
+    <Header current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <div class="callbar">
+      <a class="btn btn--ink" href="#book"><Icon name="calendar" size={18} />Book now</a>
+      <a class="btn btn--outline" href={`tel:${business.tel}`}><Icon name="phone" size={18} />Call</a>
+    </div>
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

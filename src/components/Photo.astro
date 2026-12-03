@@ -1,0 +1,29 @@
+---
+// A photo in the sizes found in assets/photos, named such as "interior-960.webp".
+const { class: className, name, sizes, alt, position, priority } = Astro.props;
+
+const photos = import.meta.glob('../assets/photos/*.webp', { eager: true, import: 'default' });
+const mine = Object.entries(photos)
+  .filter(([path]) => new RegExp(`/${name}-\\d+\\.webp$`).test(path))
+  .map(([, photo]) => photo)
+  .sort((a, b) => a.width - b.width);
+if (mine.length === 0) throw new Error(`Missing photo: src/assets/photos/${name}-<width>.webp`);
+
+const main = mine.at(-1);
+const srcset = mine.map((photo) => `${photo.src} ${photo.width}w`).join(', ');
+---
+
+<figure class:list={['photo', className]}>
+  <img
+    src={main.src}
+    srcset={srcset}
+    sizes={sizes}
+    width={main.width}
+    height={main.height}
+    alt={alt}
+    style={position ? `object-position: ${position}` : undefined}
+    loading={priority ? undefined : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+</figure>

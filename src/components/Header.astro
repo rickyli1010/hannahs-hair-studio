@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import business from '../data/business.json';
+
+// current: 'home' or 'services', to mark the open page in the menu.
+const { current } = Astro.props;
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="wordmark" href="/" aria-label={`${business.name}, home`}>
+      <span class="wordmark__name">Hannah’s</span>
+      <span class="wordmark__line">Hair Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/services/" aria-current={current === 'services' ? 'page' : undefined}>Services</a>
+      <a href="/#stylists">Stylists</a>
+      <a href="/#visit">Visit</a>
+    </nav>
+    <div class="header__actions">
+      <a class="header__phone" href={`tel:${business.tel}`}><Icon name="phone" size={18} />{business.phone}</a>
+      <a class="btn btn--ink" href="#book">Book now</a>
+    </div>
+  </div>
+</header>

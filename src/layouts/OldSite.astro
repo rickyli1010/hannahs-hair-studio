@@ -1,0 +1,110 @@
+---
+// The salon's old website, rebuilt the way a 2014 template would have it, so the
+// new site has something honest to be compared with. Its flaws are deliberate and
+// real: no phone viewport, a fixed 960px layout, render-blocking fonts and jQuery,
+// large uncompressed photos, the phone number as a picture, no way to book online.
+// Only the comparison banner at the top and the photo credits at the bottom are from today.
+import business from '../data/business.json';
+import hours from '../data/hours.json';
+import photos from '../data/photos.json';
+import { checkBusiness } from '../lib/business.js';
+import { DAY_NAMES, WEEK, hoursLabel, rowFor } from '../lib/hours.js';
+
+checkBusiness(business);
+
+const { title, page } = Astro.props;
+const plain = business.name.replace('’', "'");
+const credits = photos.filter((photo) => photo.files.some((file) => file.startsWith('public/before/')));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {/* No viewport tag, as on many sites of the time: phones show the desktop page shrunk. */}
+    <title>{title}</title>
+    <meta name="description" content="The old version of a sample site for an invented hair salon, kept to compare." />
+    {/* An invented business should not turn up in search results. */}
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800|Dancing+Script:400,700" />
+    <link rel="stylesheet" href="/before/css/style.css" />
+    <script is:inline src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+  </head>
+  <body>
+    <p class="compare">
+      This is the salon’s old website, kept to compare with the new one. It is a sample: the salon is invented.
+      <a href={page === 'services' ? '/services/' : '/'}>See the new site</a>
+    </p>
+
+    <div id="topbar">
+      <div class="wrap">
+        <span>{business.street}, {business.city}</span>
+        <span class="sep">|</span>
+        <span>Tues-Thurs 10-7 &middot; Fri 9-7 &middot; Sat 9-4</span>
+      </div>
+    </div>
+
+    <div id="wrapper">
+      <div id="header">
+        <a href="/before/" id="logo">{plain}</a>
+        <img src="/before/images/call-today.png" alt="Call us today!" id="callus" width="300" height="56" />
+        <div class="clear"></div>
+      </div>
+
+      <ul id="nav">
+        <li><a href="/before/" class={page === 'home' ? 'current' : undefined}>HOME</a></li>
+        <li><a href="/before/services/" class={page === 'services' ? 'current' : undefined}>SERVICES</a></li>
+        <li><a href="#contact">CONTACT US</a></li>
+      </ul>
+
+      <slot />
+
+      <div id="footer-widgets">
+        <div class="widget" id="contact">
+          <h3>Contact Us</h3>
+          <p>
+            <strong>{plain}</strong><br />
+            {business.street}<br />
+            {business.city}<br />
+            Phone: {business.phone}
+          </p>
+          <p>Walk-ins welcome when available. Please call to make an appointment.</p>
+        </div>
+        <div class="widget">
+          <h3>Salon Hours</h3>
+          <table class="hours">
+            {WEEK.map((day) => (
+              <tr><td>{DAY_NAMES[day]}</td><td>{hoursLabel(rowFor(hours, day))}</td></tr>
+            ))}
+          </table>
+        </div>
+        <div class="widget last">
+          {/* A special nobody took down: a common sight on old salon sites. */}
+          <h3>Monthly Special</h3>
+          <div class="coupon">
+            <p class="coupon-title">Back to School Special!</p>
+            <p class="coupon-deal">Kids Cuts Only $20</p>
+            <p>Ages 12 and under. Mention this website when you call.</p>
+            <p class="coupon-fine">Offer valid through August 31st.</p>
+          </div>
+        </div>
+        <div class="clear"></div>
+      </div>
+
+      <div id="footer">
+        &copy; 2014 {plain}. All Rights Reserved. &nbsp;|&nbsp; <a href="/before/">Home</a> &nbsp;|&nbsp; <a href="/before/services/">Services</a>
+      </div>
+    </div>
+
+    <p class="compare compare--credits">
+      Photos from Wikimedia Commons:
+      {credits.map((photo, index) => (
+        <>
+          {index > 0 && '; '}
+          <a href={photo.source}>{photo.title}</a> by {photo.author} (<a href={photo.licenseUrl}>{photo.license}</a>)
+        </>
+      ))}.
+    </p>
+  </body>
+</html>

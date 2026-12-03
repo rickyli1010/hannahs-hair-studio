@@ -1,0 +1,18 @@
+{
+  "name": "Hannah’s Hair Studio",
+  "line": "Cuts, color and styling in the Fan",
+  "phone": "(804) 555-0167",
+  "tel": "+18045550167",
+  "street": "2117 Ashlin Avenue",
+  "city": "Richmond, VA 23220",
+  "neighborhood": "The Fan",
+  "timeZone": "America/New_York",
+  "parking": "Free two-hour street parking on Ashlin Avenue.",
+  "levels": [
+    { "id": "new", "name": "New talent", "add": 0 },
+    { "id": "senior", "name": "Senior", "add": 10 },
+    { "id": "master", "name": "Master", "add": 20 }
+  ],
+  "slotMinutes": 30,
+  "leadMinutes": 60
+}

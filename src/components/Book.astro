@@ -1,0 +1,83 @@
+---
+import Icon from './Icon.astro';
+import business from '../data/business.json';
+import services from '../data/services.json';
+import stylists from '../data/stylists.json';
+import { itemId, lengthLabel } from '../lib/services.js';
+
+// stone: set the section on the stone band, where the paper around it would repeat.
+const { stone = false } = Astro.props;
+
+const levelName = Object.fromEntries(business.levels.map((level) => [level.id, level.name]));
+const levelAdd = Object.fromEntries(business.levels.map((level) => [level.id, level.add]));
+---
+
+<section class:list={['section', 'book', { 'section--stone': stone }]} id="book" aria-labelledby="book-title">
+  <div class="container book__grid">
+    <div class="book__text">
+      <h2 id="book-title">Book a visit</h2>
+      <p class="lead">Pick a service, a stylist and a time.</p>
+      <ul class="book__facts">
+        <li><Icon name="clock" />We text to confirm the day before</li>
+        <li><Icon name="check" />No deposit for cuts, color or styling</li>
+      </ul>
+    </div>
+
+    <form class="form" data-book data-endpoint="" novalidate data-levels={JSON.stringify(levelAdd)}>
+      {/* Fields have no names, so nothing lands in the address bar if the script never runs. */}
+      <div class="field field--wide">
+        <label for="book-service">Service</label>
+        <select id="book-service" required data-service>
+          <option value="">Choose a service</option>
+          {services.map((group) => (
+            <optgroup label={group.name}>
+              {group.items.map((item) => (
+                <option value={itemId(group, item)} data-minutes={item.minutes} data-from={item.from}>
+                  {item.name}, {lengthLabel(item.minutes)}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+      <div class="field field--wide">
+        <label for="book-stylist">Stylist</label>
+        <select id="book-stylist" data-stylist>
+          <option value="" data-level="new">First available</option>
+          {stylists.map((stylist) => (
+            <option value={stylist.id} data-level={stylist.level}>{stylist.name}, {levelName[stylist.level]}</option>
+          ))}
+        </select>
+      </div>
+      <div class="field">
+        <label for="book-day">Day</label>
+        <select id="book-day" required data-day>
+          <option value="">Choose a service first</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="book-time">Time</label>
+        <select id="book-time" required data-time>
+          <option value="">Choose a day first</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="book-name">Your name</label>
+        <input id="book-name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="book-phone">Mobile number</label>
+        <input id="book-phone" type="tel" autocomplete="tel" inputmode="tel" required />
+      </div>
+      <div class="field field--wide">
+        <label for="book-notes">Anything we should know? <span class="optional">Optional</span></label>
+        <textarea id="book-notes" rows="2" maxlength="400"></textarea>
+      </div>
+      <div class="form__foot">
+        <p class="form__price" data-price aria-live="polite"></p>
+        <button class="btn btn--ink btn--lg" type="submit" disabled><Icon name="calendar" size={18} />Request this time</button>
+        <p class="form__help" aria-live="polite">This is a sample site. The booking form needs JavaScript, and it sends nothing.</p>
+      </div>
+    </form>
+  </div>
+</section>

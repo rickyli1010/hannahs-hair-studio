@@ -1,0 +1,48 @@
+---
+import OldSite from '../../../layouts/OldSite.astro';
+import business from '../../../data/business.json';
+import services from '../../../data/services.json';
+import { checkServices } from '../../../lib/services.js';
+
+checkServices(services);
+
+const plain = business.name.replace('’', "'");
+const straight = (text) => text.replaceAll('’', "'");
+
+// The old price list: no lengths of time, and color only by phone.
+const callForPricing = new Set(['color']);
+---
+
+<OldSite title={`Services | ${plain} | Richmond, VA`} page="services">
+  <div id="content">
+    <h1>Our Services</h1>
+    <p>
+      {plain} offers a complete menu of hair services for the whole family. All prices are
+      starting prices and may vary depending on hair length, thickness and stylist. Please call
+      the salon for an exact quote.
+    </p>
+
+    {services.map((group) => (
+      <>
+        <h2>{group.name}</h2>
+        <table class="prices">
+          {group.items.map((item) => (
+            <tr>
+              <td>{straight(item.name)}</td>
+              <td class="price">{callForPricing.has(group.slug) ? 'Call for pricing' : `$${item.from}+`}</td>
+            </tr>
+          ))}
+        </table>
+      </>
+    ))}
+
+    <p class="small-print">
+      *Prices subject to change without notice. A consultation may be required for color services.
+      Please give 24 hours notice for cancellations.
+    </p>
+
+    <div class="callout">
+      To schedule an appointment please call us at <strong>{business.phone}</strong> during business hours.
+    </div>
+  </div>
+</OldSite>

@@ -1,0 +1,56 @@
+---
+import business from '../data/business.json';
+import hours from '../data/hours.json';
+import photos from '../data/photos.json';
+import site from '../data/site.json';
+import { DAY_NAMES, WEEK, hoursLabel, rowFor } from '../lib/hours.js';
+
+// Only the photos this site shows; the old site credits its own.
+const credits = photos.filter((photo) => photo.files.some((file) => file.startsWith('src/')));
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <p class="wordmark wordmark--light"><span class="wordmark__name">Hannah’s</span><span class="wordmark__line">Hair Studio</span></p>
+      <p>{business.line}.</p>
+      <p><a href={`tel:${business.tel}`}>{business.phone}</a></p>
+    </div>
+    <div>
+      <h2 class="footer__title">Visit</h2>
+      <p>{business.street}<br />{business.city}</p>
+      <p>{business.parking}</p>
+    </div>
+    <div>
+      <h2 class="footer__title">Hours</h2>
+      <dl class="footer__hours">
+        {WEEK.map((day) => (
+          <div><dt>{DAY_NAMES[day]}</dt><dd>{hoursLabel(rowFor(hours, day))}</dd></div>
+        ))}
+      </dl>
+    </div>
+    <div>
+      <h2 class="footer__title">Pages</h2>
+      <ul class="footer__links">
+        <li><a href="/services/">Services and prices</a></li>
+        <li><a href="/#book">Book a visit</a></li>
+        <li><a href="/before/">See the old site</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__legal">
+    <p>
+      {business.name} is invented for a sample site: the salon, its stylists, address, phone number and prices are made up,
+      and the booking form sends nothing. <a href={site.portfolio}>Built by Ricky Li</a>.
+    </p>
+    <p class="footer__credits">
+      Photos from Wikimedia Commons:
+      {credits.map((photo, index) => (
+        <>
+          {index > 0 && '; '}
+          <a href={photo.source}>{photo.title}</a> by {photo.author} (<a href={photo.licenseUrl}>{photo.license}</a>)
+        </>
+      ))}.
+    </p>
+  </div>
+</footer>

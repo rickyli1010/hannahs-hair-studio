@@ -1,0 +1,404 @@
+/*
+ * Hannah's Hair Studio - main stylesheet
+ * The old site, kept as a 2014 template would have been: fixed width,
+ * small text, gradients and drop shadows. Left unminified on purpose.
+ */
+
+/* ---------- reset ---------- */
+html, body, div, span, h1, h2, h3, h4, p, a, img, ul, li, table, tr, td {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	background: #e9d8cc;
+	font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	line-height: 20px;
+	color: #555555;
+}
+
+a {
+	color: #a0465a;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+.clear {
+	clear: both;
+}
+
+/* ---------- comparison banner (added for the comparison, not part of the old site) ---------- */
+.compare {
+	margin: 0;
+	padding: 10px 16px;
+	background: #2a2421;
+	color: #fbf8f4;
+	font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+	text-align: center;
+}
+
+.compare a {
+	color: #fbf8f4;
+	text-decoration: underline;
+	margin-left: 6px;
+	font-weight: 600;
+}
+
+.compare--credits {
+	font-size: 13px;
+	text-align: left;
+	padding: 14px 24px;
+}
+
+.compare--credits a {
+	margin-left: 0;
+	font-weight: 400;
+}
+
+.compare a:focus-visible {
+	outline: 3px solid #fbf8f4;
+	outline-offset: 3px;
+}
+
+/* ---------- top bar ---------- */
+#topbar {
+	background: #111111;
+	color: #cccccc;
+	font-size: 11px;
+	height: 30px;
+	line-height: 30px;
+}
+
+#topbar .wrap {
+	width: 960px;
+	margin: 0 auto;
+	text-align: right;
+}
+
+#topbar .sep {
+	margin: 0 8px;
+	color: #666666;
+}
+
+/* ---------- wrapper ---------- */
+#wrapper {
+	width: 960px;
+	margin: 20px auto 30px auto;
+	background: #ffffff;
+	-webkit-box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.35);
+	-moz-box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.35);
+	box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- header ---------- */
+#header {
+	height: 110px;
+	padding: 0 30px;
+	background: #fde3d6;
+	background: -webkit-linear-gradient(top, #fff1ea 0%, #f9d4c3 100%);
+	background: linear-gradient(to bottom, #fff1ea 0%, #f9d4c3 100%);
+	border-bottom: 1px solid #e8b9a4;
+}
+
+#logo {
+	float: left;
+	font-family: 'Dancing Script', cursive;
+	font-size: 46px;
+	font-weight: 700;
+	line-height: 110px;
+	color: #7a2e3b;
+	text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
+}
+
+#logo:hover {
+	text-decoration: none;
+}
+
+#callus {
+	float: right;
+	margin-top: 27px;
+}
+
+/* ---------- navigation ---------- */
+#nav {
+	list-style: none;
+	height: 44px;
+	background: #3d3d3d;
+	background: -webkit-linear-gradient(top, #555555 0%, #2b2b2b 100%);
+	background: linear-gradient(to bottom, #555555 0%, #2b2b2b 100%);
+	border-top: 1px solid #666666;
+}
+
+#nav li {
+	float: left;
+	border-right: 1px solid #222222;
+}
+
+#nav li a {
+	display: block;
+	padding: 0 26px;
+	line-height: 44px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	color: #eeeeee;
+	text-shadow: 1px 1px 0 #000000;
+}
+
+#nav li a:hover,
+#nav li a.current {
+	background: #a0465a;
+	text-decoration: none;
+}
+
+/* ---------- slideshow ---------- */
+#slider {
+	position: relative;
+	width: 960px;
+	height: 380px;
+	overflow: hidden;
+	background: #000000;
+}
+
+#slider .slide {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 960px;
+	height: 380px;
+	overflow: hidden;
+}
+
+#slider .slide img {
+	display: block;
+	width: 960px;
+}
+
+#slider .slide + .slide {
+	display: none;
+}
+
+#slider .caption {
+	position: absolute;
+	left: 30px;
+	bottom: 30px;
+	padding: 12px 20px;
+	background: rgba(0, 0, 0, 0.6);
+	color: #ffffff;
+	font-family: 'Dancing Script', cursive;
+	font-size: 30px;
+	line-height: 36px;
+	z-index: 5;
+}
+
+#slider .arrow {
+	position: absolute;
+	top: 160px;
+	width: 36px;
+	height: 60px;
+	line-height: 56px;
+	text-align: center;
+	font-size: 40px;
+	color: #ffffff;
+	background: rgba(0, 0, 0, 0.4);
+	cursor: pointer;
+	z-index: 6;
+}
+
+#slider .prev { left: 0; }
+#slider .next { right: 0; }
+
+/* ---------- content ---------- */
+#content {
+	padding: 30px;
+}
+
+#content h1 {
+	font-family: 'Dancing Script', cursive;
+	font-size: 36px;
+	line-height: 44px;
+	font-weight: 700;
+	color: #7a2e3b;
+	margin-bottom: 12px;
+}
+
+#content h2 {
+	font-size: 18px;
+	font-weight: 600;
+	color: #333333;
+	margin: 24px 0 10px 0;
+	padding-bottom: 6px;
+	border-bottom: 1px dotted #cccccc;
+}
+
+#content p {
+	margin-bottom: 14px;
+}
+
+.columns .col {
+	float: left;
+	width: 280px;
+	margin-right: 30px;
+	text-align: center;
+}
+
+.columns .col.last {
+	margin-right: 0;
+}
+
+.columns .col img {
+	width: 270px;
+	height: 170px;
+	padding: 4px;
+	border: 1px solid #dddddd;
+	-webkit-box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+	box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.columns .col h3 {
+	font-size: 15px;
+	color: #a0465a;
+	margin: 10px 0 6px 0;
+}
+
+.button {
+	display: inline-block;
+	padding: 6px 16px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #ffffff;
+	background: #a0465a;
+	background: -webkit-linear-gradient(top, #c0607a 0%, #8a3348 100%);
+	background: linear-gradient(to bottom, #c0607a 0%, #8a3348 100%);
+	border: 1px solid #7a2e3b;
+	-webkit-border-radius: 4px;
+	border-radius: 4px;
+	text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.button:hover {
+	text-decoration: none;
+	color: #ffffff;
+}
+
+.callout {
+	margin-top: 26px;
+	padding: 14px 20px;
+	background: #fff8e1;
+	border: 1px dashed #e0c070;
+	font-size: 14px;
+	text-align: center;
+}
+
+/* ---------- price list ---------- */
+table.prices {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 10px;
+}
+
+table.prices td {
+	padding: 6px 10px;
+	border-bottom: 1px solid #eeeeee;
+}
+
+table.prices tr:nth-child(even) td {
+	background: #faf3ef;
+}
+
+table.prices td.price {
+	width: 160px;
+	text-align: right;
+	font-weight: 600;
+	color: #333333;
+}
+
+.small-print {
+	font-size: 11px;
+	font-style: italic;
+	color: #999999;
+}
+
+/* ---------- footer widgets ---------- */
+#footer-widgets {
+	padding: 26px 30px;
+	background: #f4ece6;
+	border-top: 4px solid #a0465a;
+}
+
+#footer-widgets .widget {
+	float: left;
+	width: 280px;
+	margin-right: 30px;
+}
+
+#footer-widgets .widget.last {
+	margin-right: 0;
+}
+
+#footer-widgets h3 {
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: #333333;
+	margin-bottom: 10px;
+}
+
+#footer-widgets p {
+	margin-bottom: 10px;
+}
+
+table.hours td {
+	padding: 1px 12px 1px 0;
+}
+
+.coupon {
+	padding: 14px 16px 6px 16px;
+	background: #ffffff;
+	border: 2px dashed #a0465a;
+	text-align: center;
+	-webkit-border-radius: 6px;
+	border-radius: 6px;
+}
+
+#footer-widgets .coupon p {
+	margin-bottom: 6px;
+}
+
+.coupon .coupon-title {
+	font-family: 'Dancing Script', cursive;
+	font-size: 24px;
+	line-height: 28px;
+	font-weight: 700;
+	color: #7a2e3b;
+}
+
+.coupon .coupon-deal {
+	font-size: 18px;
+	font-weight: 800;
+	color: #333333;
+	text-transform: uppercase;
+}
+
+.coupon .coupon-fine {
+	font-size: 10px;
+	font-style: italic;
+	color: #999999;
+}
+
+#footer {
+	padding: 14px 30px;
+	background: #2b2b2b;
+	color: #999999;
+	font-size: 11px;
+	text-align: center;
+}
+
+#footer a {
+	color: #cccccc;
+}

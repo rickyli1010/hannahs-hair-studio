@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "cuts",
+    "name": "Cuts",
+    "items": [
+      { "name": "Women’s cut and style", "from": 65, "minutes": 60 },
+      { "name": "Men’s cut", "from": 35, "minutes": 30 },
+      { "name": "Children’s cut, 12 and under", "from": 25, "minutes": 30 },
+      { "name": "Bang trim", "from": 15, "minutes": 15 }
+    ]
+  },
+  {
+    "slug": "color",
+    "name": "Color",
+    "items": [
+      { "name": "Root touch-up", "from": 70, "minutes": 75 },
+      { "name": "Single-process color", "from": 85, "minutes": 90 },
+      { "name": "Partial highlights", "from": 110, "minutes": 120 },
+      { "name": "Full highlights", "from": 145, "minutes": 150 },
+      { "name": "Balayage", "from": 180, "minutes": 180 },
+      { "name": "Gloss or toner", "from": 45, "minutes": 30 }
+    ]
+  },
+  {
+    "slug": "styling",
+    "name": "Styling",
+    "items": [
+      { "name": "Blowout", "from": 45, "minutes": 45 },
+      { "name": "Special-occasion updo", "from": 85, "minutes": 60 },
+      { "name": "Bridal trial", "from": 95, "minutes": 75 }
+    ]
+  },
+  {
+    "slug": "treatments",
+    "name": "Treatments",
+    "items": [
+      { "name": "Deep conditioning", "from": 30, "minutes": 20 },
+      { "name": "Scalp treatment", "from": 40, "minutes": 30 },
+      { "name": "Keratin smoothing", "from": 250, "minutes": 150 }
+    ]
+  }
+]

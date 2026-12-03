@@ -1,0 +1,37 @@
+/* Hannah's Hair Studio: light and calm, after the look Ricky chose (The Lane, San Francisco).
+   Warm off-white and stone, deep warm ink, one clay accent. */
+:root {
+  --paper: #f7f3ee;
+  --stone: #ede6dd;
+  --sand: #e0d5c8;
+  --white: #fffdfa;
+  --ink: #2b2521;
+  --ink-2: #4a413a;
+  --muted: #6b6158;
+  --taupe: #564d45;
+  --taupe-2: #6a6058;
+  --on-dark: #f7f3ee;
+  --on-dark-2: #d9cfc4;
+  --clay: #98553a;
+  --clay-soft: #f1e2d8;
+  --open: #3f6b4f;
+  --open-soft: #e3ece4;
+  --line: #d8cdc0;
+  --field-line: #8f8377; /* 3.3:1 or better against the white card and paper, for form fields */
+  --focus: #98553a;
+
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Jost', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+
+  --radius-s: 0.5rem;
+  --radius: 1rem;
+  --radius-l: 1.75rem;
+  --pill: 999px;
+
+  --shadow: 0 1px 2px rgb(43 37 33 / 0.06), 0 12px 32px -12px rgb(43 37 33 / 0.18);
+
+  --container: 76rem;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --section: clamp(4.5rem, 9vw, 8rem);
+  --col-gap: clamp(1.5rem, 3.5vw, 3.5rem); /* the one column gap for every multi-column section below the hero */
+}

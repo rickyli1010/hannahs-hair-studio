@@ -1,0 +1,137 @@
+---
+import Page from '../layouts/Page.astro';
+import Book from '../components/Book.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import business from '../data/business.json';
+import hours from '../data/hours.json';
+import services from '../data/services.json';
+import stylists from '../data/stylists.json';
+import { DAY_NAMES, WEEK, hoursLabel, rowFor } from '../lib/hours.js';
+import { checkServices, checkStylists } from '../lib/services.js';
+
+checkServices(services);
+checkStylists(stylists, business.levels);
+
+const levelName = Object.fromEntries(business.levels.map((level) => [level.id, level.name]));
+
+// Monday first, with neighbouring days that share their hours on one row ("Tuesday to Thursday").
+const weekRows = [];
+for (const day of WEEK) {
+  const label = hoursLabel(rowFor(hours, day));
+  const last = weekRows.at(-1);
+  if (last && last.hours === label) last.days.push(day);
+  else weekRows.push({ days: [day], hours: label });
+}
+weekRows.forEach((row) => {
+  row.name = row.days.length === 1 ? DAY_NAMES[row.days[0]] : `${DAY_NAMES[row.days[0]]} to ${DAY_NAMES[row.days.at(-1)]}`;
+});
+
+// One photo of finished work for each group, and the three lines worth showing first.
+const highlights = [
+  { slug: 'cuts', more: 'All cut prices', photo: 'look-cut', alt: 'A sleek copper bob, cut to a sharp line at the jaw, seen from the side', position: '50% 30%' },
+  { slug: 'color', more: 'All color prices', photo: 'look-color', alt: 'Blonde highlights blended into a soft, layered bob, seen from behind', position: '50% 35%' },
+  { slug: 'styling', more: 'All styling prices', photo: 'look-updo', alt: 'A loose, twisted wedding updo in deep auburn, seen from behind', position: '50% 40%' },
+  { slug: 'treatments', more: 'All treatment prices', photo: 'care', alt: 'A wooden brush, a rolled teal towel and a bottle of shampoo on a wooden shelf', position: '45% 60%' }
+].map((entry) => {
+  const group = services.find((g) => g.slug === entry.slug);
+  return { ...entry, group, from: Math.min(...group.items.map((item) => item.from)) };
+});
+
+const newClients = [
+  { title: 'Big color changes', text: 'Going much lighter or trying balayage? Start with a free 15-minute consultation.' },
+  { title: 'Plans change', text: 'Move or cancel free up to a day ahead; later costs half.' },
+  { title: 'Running late?', text: 'Text us. Up to 15 minutes late, we keep your time.' }
+];
+---
+
+<Page title={`${business.name}, hair salon in the Fan, Richmond, VA`} description="A sample website for an invented hair salon in Richmond, Virginia: services and prices, stylists and online booking." current="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-title">Good hair, close to home</h1>
+        <p class="hero__lead">Cuts, color and styling in Richmond’s Fan District, priced before you book.</p>
+        <div class="hero__actions">
+          <a class="btn btn--ink btn--lg" href="#book"><Icon name="calendar" size={18} />Book a visit</a>
+          <a class="btn btn--outline btn--lg" href={`tel:${business.tel}`}><Icon name="phone" size={18} />Call<span class="visually-hidden"> {business.phone}</span></a>
+        </div>
+        <p class="status" data-status hidden></p>
+      </div>
+      <div class="hero__visual">
+        <Photo class="hero__photo" name="interior" alt="Inside the salon: caramel leather chairs on warm wood floors, tall mirrors and shelves with plants" position="38% 50%" sizes="(min-width: 60rem) 42vw, 100vw" priority />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--snug" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="services-title">Services and prices</h2>
+        <p class="lead">Starting prices with a New talent stylist. Senior adds ${business.levels[1].add}, Master adds ${business.levels[2].add}.</p>
+      </div>
+      <ul class="looks">
+        {highlights.map((entry) => (
+          <li class="look">
+            <Photo class="look__photo" name={entry.photo} alt={entry.alt} position={entry.position} sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 100vw" />
+            <div class="look__body">
+              <h3>{entry.group.name}</h3>
+              <p class="look__from">From ${entry.from}</p>
+              <a class="link" href={`/services/#${entry.slug}`}>{entry.more}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--stone" id="stylists" aria-labelledby="stylists-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="stylists-title">Meet the stylists</h2>
+        <p class="lead">Book the person you like, or the first one free.</p>
+      </div>
+      <ul class="stylists">
+        {stylists.map((stylist) => (
+          <li class="stylist">
+            <span class="stylist__initial" aria-hidden="true">{stylist.name.charAt(0)}</span>
+            <h3>{stylist.name}</h3>
+            <p class="stylist__level">{stylist.role ? `${levelName[stylist.level]}, ${stylist.role.toLowerCase()}` : levelName[stylist.level]}</p>
+            <p>{stylist.focus}.</p>
+            <a class="btn btn--outline btn--sm" href="#book" data-book-stylist={stylist.id}>Book with {stylist.name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Book />
+
+  <section class="section section--snug" aria-labelledby="new-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="new-title">New here?</h2>
+      </div>
+      <ul class="notes">
+        {newClients.map((note) => (
+          <li><h3>{note.title}</h3><p>{note.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--stone" id="visit" aria-labelledby="visit-title">
+    <div class="container visit">
+      <Photo class="visit__photo" name="basins" alt="Two black wash basins along a white wall, ready for the next client" position="50% 55%" sizes="(min-width: 60rem) 45vw, 100vw" />
+      <div class="visit__text">
+        <h2 id="visit-title">Visit the studio</h2>
+        <p class="visit__address"><Icon name="pin" />{business.street}, {business.city}</p>
+        <p class="visit__parking"><Icon name="car" />{business.parking}</p>
+        <dl class="hours">
+          {weekRows.map((row) => (
+            <div data-weekday={row.days.join(' ')}><dt>{row.name}</dt><dd>{row.hours}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+</Page>

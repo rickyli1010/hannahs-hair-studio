@@ -1,0 +1,93 @@
+---
+import Page from '../../layouts/Page.astro';
+import Book from '../../components/Book.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import business from '../../data/business.json';
+import services from '../../data/services.json';
+import { checkServices, itemId, lengthLabel } from '../../lib/services.js';
+
+checkServices(services);
+
+const photos = {
+  cuts: { name: 'look-cut', alt: 'A sleek copper bob, cut to a sharp line at the jaw, seen from the side', position: '50% 30%' },
+  color: { name: 'look-color', alt: 'Blonde highlights blended into a soft, layered bob, seen from behind', position: '50% 35%' },
+  styling: { name: 'look-updo', alt: 'A loose, twisted wedding updo in deep auburn, seen from behind', position: '50% 40%' },
+  treatments: { name: 'care', alt: 'A wooden brush, a rolled teal towel and a bottle of shampoo on a wooden shelf', position: '45% 60%' }
+};
+
+const notes = {
+  color: 'Going much lighter or trying balayage for the first time? Start with a free 15-minute consultation.',
+  styling: 'For weddings, book the trial at least a month ahead. We can come to you on the day for a travel fee.',
+  treatments: 'Any treatment can be added to a cut or color visit.'
+};
+---
+
+<Page title={`Services and prices | ${business.name}, Richmond, VA`} description="Services and starting prices at an invented hair salon in Richmond, Virginia, with online booking." current="services" before="/before/services/">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+      <p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span>Services</p>
+      <h1 id="page-title">Services and prices</h1>
+      <p class="lead">Starting prices and how long each visit takes.</p>
+      <nav class="jump" aria-label="Service groups">
+        {services.map((group) => <a href={`#${group.slug}`}>{group.name}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--tight section--stone" aria-labelledby="levels-title">
+    <div class="container">
+      <h2 id="levels-title" class="levels__title">How prices work</h2>
+      <ul class="levels">
+        {business.levels.map((level) => (
+          <li>
+            <p class="levels__name">{level.name}</p>
+            <p class="levels__add">{level.add ? `+$${level.add}` : 'Prices as listed'}</p>
+            <p>{level.add ? 'Added to each service.' : 'Trained and checked by Hannah.'}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="levels__note">Long or very thick hair can cost more. We tell you first.</p>
+    </div>
+  </section>
+
+  {services.map((group, index) => (
+    <section class:list={['menu', { 'menu--flip': index % 2 === 1 }]} id={group.slug} aria-labelledby={`${group.slug}-title`}>
+      <div class="container menu__grid">
+        <Photo class="menu__photo" name={photos[group.slug].name} alt={photos[group.slug].alt} position={photos[group.slug].position} sizes="(min-width: 60rem) 34vw, 100vw" />
+        <div class="menu__list">
+          <h2 id={`${group.slug}-title`}>{group.name}</h2>
+          <table class="prices">
+            <caption class="visually-hidden">{group.name}: service, length, starting price</caption>
+            <thead class="visually-hidden">
+              <tr><th scope="col">Service</th><th scope="col">Length</th><th scope="col">From</th><th scope="col">Book</th></tr>
+            </thead>
+            <tbody>
+              {group.items.map((item) => (
+                <tr>
+                  <th scope="row">{item.name}</th>
+                  <td class="prices__length">{lengthLabel(item.minutes)}</td>
+                  <td class="prices__price">${item.from}</td>
+                  <td class="prices__book">
+                    <a href="#book" data-book-service={itemId(group, item)}>Book<span class="visually-hidden"> {item.name}</span></a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {notes[group.slug] && <p class="menu__note">{notes[group.slug]}</p>}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <Book stone />
+
+  <section class="section section--tight" aria-labelledby="more-title">
+    <div class="container more">
+      <h2 id="more-title">Questions about a service?</h2>
+      <p>Call and ask for Hannah. She will tell you what it costs for your hair before you book.</p>
+      <a class="btn btn--outline" href={`tel:${business.tel}`}><Icon name="phone" size={18} />Call Hannah<span class="visually-hidden"> at {business.phone}</span></a>
+    </div>
+  </section>
+</Page>

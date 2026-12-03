@@ -1,0 +1,6 @@
+[
+  { "id": "hannah", "name": "Hannah", "level": "master", "role": "Owner", "focus": "Precision cuts, lived-in color" },
+  { "id": "rosa", "name": "Rosa", "level": "senior", "focus": "Curly cuts and balayage" },
+  { "id": "jade", "name": "Jade", "level": "senior", "focus": "Blowouts, updos and bridal" },
+  { "id": "mia", "name": "Mia", "level": "new", "focus": "Everyday cuts and touch-ups" }
+]
